@@ -1,5 +1,6 @@
 import { Rectangle } from "pixi.js";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { getBrowserFrameInsets } from "@/lib/browserFrame";
 import { enablePitchPreservingPlayback } from "@/lib/mediaTiming";
 import { type ZoomDepth, type ZoomFocus, type ZoomRegion } from "../types";
 import { clampFocusToStage as clampFocusToStageUtil } from "./focusUtils";
@@ -26,6 +27,7 @@ export type usePlaybackLayoutInput = Pick<
 	| "updatePreviewTextureRef"
 	| "videoSpriteRef"
 	| "maskGraphicsRef"
+	| "frameChromeGraphicsRef"
 	| "videoRef"
 	| "cameraContainerRef"
 	| "lockedVideoDimensionsRef"
@@ -43,6 +45,7 @@ export type usePlaybackLayoutInput = Pick<
 	| "motionBlurStateRef"
 	| "cropRegion"
 	| "borderRadius"
+	| "browserFrame"
 	| "padding"
 	| "volume"
 	| "previewResolutionScale"
@@ -66,6 +69,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 		updatePreviewTextureRef,
 		videoSpriteRef,
 		maskGraphicsRef,
+		frameChromeGraphicsRef,
 		videoRef,
 		cameraContainerRef,
 		lockedVideoDimensionsRef,
@@ -83,6 +87,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 		motionBlurStateRef,
 		cropRegion,
 		borderRadius,
+		browserFrame,
 		padding,
 		volume,
 		previewResolutionScale,
@@ -164,6 +169,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 		const app = appRef.current;
 		const videoSprite = videoSpriteRef.current;
 		const maskGraphics = maskGraphicsRef.current;
+		const frameChromeGraphics = frameChromeGraphicsRef.current;
 		const videoElement = videoRef.current;
 		const cameraContainer = cameraContainerRef.current;
 
@@ -196,12 +202,13 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 			app,
 			videoSprite,
 			maskGraphics,
+			frameChromeGraphics,
 			videoElement,
 			cropRegion,
 			lockedVideoDimensions: lockedVideoDimensionsRef.current,
 			borderRadius,
 			padding,
-			frameInsets: null,
+			frameInsets: getBrowserFrameInsets(browserFrame),
 			resolution: (window.devicePixelRatio || 1) * previewResolutionScaleRef.current,
 		});
 
@@ -282,6 +289,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 		updateOverlayForRegion,
 		cropRegion,
 		borderRadius,
+		browserFrame,
 		padding,
 		applyWebcamBubbleLayout,
 		syncPreviewMotionBlurQuality,
@@ -290,6 +298,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 		updatePreviewTextureRef,
 		videoSpriteRef,
 		maskGraphicsRef,
+		frameChromeGraphicsRef,
 		videoRef,
 		cameraContainerRef,
 		lockedVideoDimensionsRef,

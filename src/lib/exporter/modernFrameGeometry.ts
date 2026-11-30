@@ -2,6 +2,7 @@ import {
 	computePaddedLayout,
 	scalePreviewBorderRadius,
 } from "@/components/video-editor/videoPlayback/layoutUtils";
+import { drawBrowserFrameChrome, getBrowserFrameInsets } from "@/lib/browserFrame";
 import { drawSquircleOnGraphics } from "@/lib/geometry/squircle";
 import type { FrameRenderContext } from "./modernFrameRenderer";
 import type { LayoutCache } from "./modernFrameTypes";
@@ -18,7 +19,8 @@ export class FrameGeometry {
 		if (
 			!this.context.scene.app ||
 			!this.context.scene.videoSprite ||
-			!this.context.scene.videoMaskGraphics
+			!this.context.scene.videoMaskGraphics ||
+			!this.context.scene.frameChromeGraphics
 		)
 			return;
 
@@ -36,7 +38,7 @@ export class FrameGeometry {
 			width,
 			height,
 			padding,
-			frameInsets: null,
+			frameInsets: getBrowserFrameInsets(this.context.config.browserFrame),
 			cropRegion,
 			videoWidth,
 			videoHeight,
@@ -61,6 +63,10 @@ export class FrameGeometry {
 			radius: scaledBorderRadius,
 		});
 		this.context.scene.videoMaskGraphics.fill({ color: 0xffffff });
+		this.context.scene.frameChromeGraphics.clear();
+		if (layout.frameTopBand) {
+			drawBrowserFrameChrome(this.context.scene.frameChromeGraphics, layout.frameTopBand);
+		}
 
 		this.context.shadows.updateVideoShadowLayout({
 			maskX: layout.centerOffsetX,

@@ -117,6 +117,7 @@ export async function initialize(
 		| "shadowCanvas"
 		| "shadowCtx"
 		| "maskGraphics"
+		| "frameChromeGraphics"
 	>,
 ): Promise<void> {
 	if (context.config.autoCaptionSettings?.enabled)
@@ -245,6 +246,8 @@ export async function initialize(
 	// Setup mask
 	context.maskGraphics = new Graphics();
 	context.videoEffectsContainer.addChild(context.maskGraphics);
+	context.frameChromeGraphics = new Graphics();
+	context.videoEffectsContainer.addChild(context.frameChromeGraphics);
 	context.videoContainer.mask = context.maskGraphics;
 	if (context.cursorOverlay) {
 		context.cursorContainer.addChild(context.cursorOverlay.container);

@@ -52,6 +52,7 @@ export function buildExportRenderOptions({
 		zoomOutEasing: appearance.zoomOutEasing,
 		connectedZoomEasing: appearance.connectedZoomEasing,
 		borderRadius: appearance.borderRadius,
+		browserFrame: appearance.browserFrame,
 		padding: appearance.padding,
 		cropRegion: appearance.cropRegion,
 		webcam: appearance.webcam,

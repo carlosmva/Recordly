@@ -79,6 +79,13 @@ export async function exportNativeStaticLayout(
 	effectiveDuration: number,
 	totalFrames: number,
 ): Promise<ExportResult | null> {
+	if (session.config.browserFrame) {
+		session.native.nativeStaticLayoutSkipReason = "unsupported-browser-frame";
+		session.native.nativeStaticLayoutSkipReasons = [
+			session.native.nativeStaticLayoutSkipReason,
+		];
+		return null;
+	}
 	const skipReason = hooks.getNativeStaticLayoutSkipReason(
 		audioPlan,
 		videoInfo,

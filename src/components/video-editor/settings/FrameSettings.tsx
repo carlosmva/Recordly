@@ -14,6 +14,8 @@ export const frameSettingsKeys = [
 	"onShadowChange",
 	"borderRadius",
 	"onBorderRadiusChange",
+	"browserFrame",
+	"onBrowserFrameChange",
 	"padding",
 ] as const;
 type Props = Pick<ResolvedSettingsPanelProps, (typeof frameSettingsKeys)[number]> & {
@@ -26,6 +28,8 @@ export function FrameSettings(props: Props) {
 		onShadowChange,
 		borderRadius,
 		onBorderRadiusChange,
+		browserFrame,
+		onBrowserFrameChange,
 		padding,
 	} = props;
 	const { te, tSettings } = useSettingsTranslations();
@@ -129,6 +133,16 @@ export function FrameSettings(props: Props) {
 					onChange={(v) => onBorderRadiusChange?.(v)}
 					formatValue={(v) => `${v}%`}
 				/>
+				<div className="flex items-center justify-between py-2">
+					<span className="text-xs text-muted-foreground">
+						{tSettings("effects.browserFrame", "Browser frame")}
+					</span>
+					<Switch
+						aria-label={tSettings("effects.browserFrame", "Browser frame")}
+						checked={browserFrame}
+						onCheckedChange={(v) => onBrowserFrameChange?.(v)}
+					/>
+				</div>
 				<div className="flex items-center justify-between py-2">
 					<span className="text-xs text-muted-foreground">
 						{tSettings("effects.removeBackground")}

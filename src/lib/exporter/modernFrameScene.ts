@@ -71,6 +71,7 @@ export class FrameScene {
 	videoTextureSource: MutableVideoTextureSource | null = null;
 
 	videoMaskGraphics: Graphics | null = null;
+	frameChromeGraphics: Graphics | null = null;
 
 	webcamMaskGraphics: Graphics | null = null;
 
@@ -170,6 +171,8 @@ export class FrameScene {
 
 		this.videoMaskGraphics = new Graphics();
 		this.videoEffectsContainer.addChild(this.videoMaskGraphics);
+		this.frameChromeGraphics = new Graphics();
+		this.videoEffectsContainer.addChild(this.frameChromeGraphics);
 		this.videoContainer.mask = this.videoMaskGraphics;
 
 		this.webcamMaskGraphics = new Graphics();

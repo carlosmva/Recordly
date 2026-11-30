@@ -186,6 +186,7 @@ export function normalizeProjectEditor(editor: Partial<ProjectEditorState>): Pro
 		borderRadius: isFiniteNumber(editor.borderRadius)
 			? clamp(editor.borderRadius, 0, 50)
 			: getDefaultBorderRadiusPercent(),
+		browserFrame: editor.browserFrame === true,
 		padding: normalizePadding(editor.padding),
 		cropRegion: {
 			x: cropX,

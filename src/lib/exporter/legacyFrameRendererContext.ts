@@ -52,6 +52,7 @@ export interface FrameRenderConfig extends Pick<ExportDiagnosticCallbacks, "onDi
 	zoomOutEasing?: ZoomTransitionEasing;
 	connectedZoomEasing?: ZoomTransitionEasing;
 	borderRadius?: number;
+	browserFrame?: boolean;
 	padding?: Padding | number;
 	cropRegion: CropRegion;
 	webcam?: WebcamOverlaySettings;
@@ -185,6 +186,7 @@ export interface LegacyFrameRendererContext {
 	videoTextureSource: VideoTextureSource | null;
 	backgroundSprite: HTMLCanvasElement | null;
 	maskGraphics: Graphics | null;
+	frameChromeGraphics: Graphics | null;
 	zoomBlurFilter: ZoomBlurFilter | null;
 	motionBlurFilter: MotionBlurFilter | null;
 	shadowCanvas: HTMLCanvasElement | null;

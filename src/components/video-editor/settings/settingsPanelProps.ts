@@ -120,6 +120,8 @@ export interface SettingsPanelProps {
 	onCursorSwayChange?: (amount: number) => void;
 	borderRadius?: number;
 	onBorderRadiusChange?: (radius: number) => void;
+	browserFrame?: boolean;
+	onBrowserFrameChange?: (enabled: boolean) => void;
 	webcam?: WebcamOverlaySettings;
 	webcamPreviewSrc?: string | null;
 	webcamPreviewCurrentTime?: number;

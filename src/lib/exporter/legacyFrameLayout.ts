@@ -4,16 +4,29 @@ import {
 	scalePreviewBorderRadius,
 } from "@/components/video-editor/videoPlayback/layoutUtils";
 import { resolveSceneZoomTarget } from "@/components/video-editor/videoPlayback/sceneMotion";
+import { drawBrowserFrameChrome, getBrowserFrameInsets } from "@/lib/browserFrame";
 import { drawSquircleOnGraphics } from "@/lib/geometry/squircle";
 import type { LegacyFrameRendererContext } from "./legacyFrameRendererContext";
 
 export function updateLayout(
 	context: Pick<
 		LegacyFrameRendererContext,
-		"app" | "videoSprite" | "maskGraphics" | "videoContainer" | "config" | "layoutCache"
+		| "app"
+		| "videoSprite"
+		| "maskGraphics"
+		| "frameChromeGraphics"
+		| "videoContainer"
+		| "config"
+		| "layoutCache"
 	>,
 ): void {
-	if (!context.app || !context.videoSprite || !context.maskGraphics || !context.videoContainer)
+	if (
+		!context.app ||
+		!context.videoSprite ||
+		!context.maskGraphics ||
+		!context.frameChromeGraphics ||
+		!context.videoContainer
+	)
 		return;
 
 	const {
@@ -30,7 +43,7 @@ export function updateLayout(
 		width,
 		height,
 		padding,
-		frameInsets: null,
+		frameInsets: getBrowserFrameInsets(context.config.browserFrame),
 		cropRegion,
 		videoWidth,
 		videoHeight,
@@ -57,6 +70,10 @@ export function updateLayout(
 		radius: scaledBorderRadius,
 	});
 	context.maskGraphics.fill({ color: 0xffffff });
+	context.frameChromeGraphics.clear();
+	if (layout.frameTopBand) {
+		drawBrowserFrameChrome(context.frameChromeGraphics, layout.frameTopBand);
+	}
 
 	// Cache layout info
 	context.layoutCache = {

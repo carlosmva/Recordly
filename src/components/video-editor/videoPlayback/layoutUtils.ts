@@ -1,4 +1,5 @@
 import { Application, Graphics, Sprite } from "pixi.js";
+import { type BrowserFrameRect, drawBrowserFrameChrome } from "@/lib/browserFrame";
 import { drawSquircleOnGraphics, getClampedCornerRadius } from "@/lib/geometry/squircle";
 import { ADVANCED_VERTICAL_PADDING_MAX, type CropRegion, type Padding } from "../types";
 
@@ -57,6 +58,7 @@ export interface PaddedLayoutResult {
 	croppedDisplayHeight: number;
 	cropStartX: number;
 	cropStartY: number;
+	frameTopBand: BrowserFrameRect | null;
 }
 
 export function computePaddedLayout(params: {
@@ -145,6 +147,17 @@ export function computePaddedLayout(params: {
 	const spriteX = centerOffsetX - crop.x * fullVideoDisplayWidth;
 	const spriteY = centerOffsetY - crop.y * fullVideoDisplayHeight;
 
+	const frameTopBandHeight = insets && insets.top > 0 ? insets.top * fullFrameDisplayH : 0;
+	const frameTopBand =
+		frameTopBandHeight > 0
+			? {
+					x: frameCenterX,
+					y: frameCenterY,
+					width: fullFrameDisplayW,
+					height: frameTopBandHeight,
+				}
+			: null;
+
 	return {
 		scale,
 		centerOffsetX,
@@ -159,6 +172,7 @@ export function computePaddedLayout(params: {
 		croppedDisplayHeight,
 		cropStartX: crop.x * videoWidth,
 		cropStartY: crop.y * videoHeight,
+		frameTopBand,
 	};
 }
 
@@ -173,8 +187,10 @@ interface LayoutParams {
 	lockedVideoDimensions?: { width: number; height: number } | null;
 	borderRadius?: number;
 	padding?: Padding | number;
-	/** Screen insets from the active device frame, used to scale/center the full frame */
+	/** Screen insets reserved above the video (browser frame chrome); scale/center the full frame */
 	frameInsets?: { top: number; right: number; bottom: number; left: number } | null;
+	/** Graphics node that receives the browser frame chrome band */
+	frameChromeGraphics?: Graphics | null;
 }
 
 interface LayoutResult {
@@ -205,6 +221,7 @@ export function layoutVideoContent(params: LayoutParams): LayoutResult | null {
 		borderRadius = 0,
 		padding = 0,
 		frameInsets,
+		frameChromeGraphics,
 	} = params;
 
 	const videoWidth = lockedVideoDimensions?.width || videoElement.videoWidth;
@@ -253,6 +270,14 @@ export function layoutVideoContent(params: LayoutParams): LayoutResult | null {
 		),
 	});
 	maskGraphics.fill({ color: 0xffffff });
+
+	if (frameChromeGraphics) {
+		if (layout.frameTopBand) {
+			drawBrowserFrameChrome(frameChromeGraphics, layout.frameTopBand);
+		} else {
+			frameChromeGraphics.clear();
+		}
+	}
 
 	return {
 		stageSize: { width, height },
