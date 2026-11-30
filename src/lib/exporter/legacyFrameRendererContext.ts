@@ -53,6 +53,7 @@ export interface FrameRenderConfig extends Pick<ExportDiagnosticCallbacks, "onDi
 	connectedZoomEasing?: ZoomTransitionEasing;
 	borderRadius?: number;
 	browserFrame?: boolean;
+	browserFrameHeight?: number;
 	padding?: Padding | number;
 	cropRegion: CropRegion;
 	webcam?: WebcamOverlaySettings;

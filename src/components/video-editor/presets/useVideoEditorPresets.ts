@@ -1,4 +1,5 @@
 import { type Dispatch, type SetStateAction, useCallback, useMemo, useState } from "react";
+import { BROWSER_FRAME_CHROME_FRACTION } from "@/lib/browserFrame";
 import type { AspectRatio } from "@/utils/aspectRatioUtils";
 import {
 	type EditorPresetSnapshot,
@@ -75,6 +76,7 @@ export function useVideoEditorPresets({
 			borderRadius: appearance.borderRadius,
 			browserFrame: appearance.browserFrame,
 			borderRadiusUnit: "percent",
+			browserFrameHeight: appearance.browserFrameHeight,
 			padding: { ...appearance.padding },
 			cropRegion: { ...appearance.cropRegion },
 			webcam: (({
@@ -131,6 +133,9 @@ export function useVideoEditorPresets({
 			appearance.setBorderRadius(snapshot.borderRadius);
 			appearance.setBrowserFrame(snapshot.browserFrame ?? false);
 			appearance.setPadding({ ...snapshot.padding });
+			appearance.setBrowserFrameHeight(
+				snapshot.browserFrameHeight ?? BROWSER_FRAME_CHROME_FRACTION,
+			);
 			appearance.setCropRegion({ ...snapshot.cropRegion });
 			const webcam = snapshot.webcam;
 			if (webcam) {

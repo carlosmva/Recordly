@@ -43,7 +43,10 @@ export function updateLayout(
 		width,
 		height,
 		padding,
-		frameInsets: getBrowserFrameInsets(context.config.browserFrame),
+		frameInsets: getBrowserFrameInsets(
+			context.config.browserFrame,
+			context.config.browserFrameHeight,
+		),
 		cropRegion,
 		videoWidth,
 		videoHeight,

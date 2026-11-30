@@ -1,3 +1,4 @@
+import { BROWSER_FRAME_CHROME_FRACTION, BROWSER_FRAME_HEIGHT_RANGE } from "@/lib/browserFrame";
 import { DEFAULT_WALLPAPER_PATH } from "@/lib/wallpapers";
 import { ASPECT_RATIOS, type AspectRatio, isCustomAspectRatio } from "@/utils/aspectRatioUtils";
 import { rippleRegionAnchors, rippleRegions } from "./clipSequence";
@@ -187,6 +188,13 @@ export function normalizeProjectEditor(editor: Partial<ProjectEditorState>): Pro
 			? clamp(editor.borderRadius, 0, 50)
 			: getDefaultBorderRadiusPercent(),
 		browserFrame: editor.browserFrame === true,
+		browserFrameHeight: isFiniteNumber(editor.browserFrameHeight)
+			? clamp(
+					editor.browserFrameHeight,
+					BROWSER_FRAME_HEIGHT_RANGE.min,
+					BROWSER_FRAME_HEIGHT_RANGE.max,
+				)
+			: BROWSER_FRAME_CHROME_FRACTION,
 		padding: normalizePadding(editor.padding),
 		cropRegion: {
 			x: cropX,

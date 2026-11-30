@@ -121,7 +121,9 @@ export interface SettingsPanelProps {
 	borderRadius?: number;
 	onBorderRadiusChange?: (radius: number) => void;
 	browserFrame?: boolean;
+	browserFrameHeight?: number;
 	onBrowserFrameChange?: (enabled: boolean) => void;
+	onBrowserFrameHeightChange?: (height: number) => void;
 	webcam?: WebcamOverlaySettings;
 	webcamPreviewSrc?: string | null;
 	webcamPreviewCurrentTime?: number;

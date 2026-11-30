@@ -15,6 +15,7 @@ import {
 	DEFAULT_ZOOM_IN_DURATION_MS,
 	DEFAULT_ZOOM_OUT_DURATION_MS,
 } from "@/components/video-editor/types";
+import { BROWSER_FRAME_CHROME_FRACTION } from "@/lib/browserFrame";
 import { DEFAULT_CURSOR_IDLE_HIDE } from "../videoPlayback/cursorIdleVisibility";
 
 import type { SettingsPanelProps } from "./settingsPanelProps";
@@ -55,6 +56,7 @@ const defaults = {
 	cursorIdleHide: () => ({ ...DEFAULT_CURSOR_IDLE_HIDE }),
 	borderRadius: () => getDefaultBorderRadiusPercent(),
 	browserFrame: () => false,
+	browserFrameHeight: () => BROWSER_FRAME_CHROME_FRACTION,
 	webcamPreviewSrc: () => null,
 	webcamPreviewCurrentTime: () => 0,
 	webcamPreviewPlaying: () => false,

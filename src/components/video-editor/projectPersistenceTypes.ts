@@ -60,6 +60,7 @@ export interface ProjectEditorState {
 	cursorSway: number;
 	borderRadius: number;
 	browserFrame: boolean;
+	browserFrameHeight: number;
 	padding: Padding;
 	cropRegion: CropRegion;
 	zoomRegions: ZoomRegion[];

@@ -170,6 +170,7 @@
 		"paddingRight": "Rechts",
 		"removeBackground": "Hintergrund entfernen",
 		"browserFrame": "Browser-Rahmen",
+		"browserFrameHeight": "Browser-Rahmenhöhe",
 		"devSection": "Entwicklung",
 		"nativeCaptureWarningTester": "Warnung zur nativen Aufnahme",
 		"nativeCaptureWarningTesterUnavailable": "Dieses Projekt ist derzeit als nicht für native Aufnahme verfügbar markiert.",

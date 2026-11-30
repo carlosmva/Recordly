@@ -170,6 +170,7 @@
 		"paddingRight": "Derecho",
 		"removeBackground": "Quitar fondo",
 		"browserFrame": "Marco de navegador",
+		"browserFrameHeight": "Altura del marco de navegador",
 		"devSection": "Desarrollo",
 		"nativeCaptureWarningTester": "Advertencia de captura nativa",
 		"nativeCaptureWarningTesterUnavailable": "Este proyecto está marcado actualmente como no compatible con la captura nativa.",

@@ -2,6 +2,7 @@ import { Label } from "@heroui/react";
 import { Switch } from "@/components/ui/switch";
 import { SliderControl } from "@/components/video-editor/SliderControl";
 import { ADVANCED_VERTICAL_PADDING_MAX } from "@/components/video-editor/types";
+import { BROWSER_FRAME_HEIGHT_RANGE } from "@/lib/browserFrame";
 import { BackgroundDetails, backgroundDetailsKeys } from "./BackgroundDetails";
 import type { ResolvedSettingsPanelProps } from "./settingsPanelDefaults";
 import type { useFrameSettings } from "./useFrameSettings";
@@ -16,6 +17,8 @@ export const frameSettingsKeys = [
 	"onBorderRadiusChange",
 	"browserFrame",
 	"onBrowserFrameChange",
+	"browserFrameHeight",
+	"onBrowserFrameHeightChange",
 	"padding",
 ] as const;
 type Props = Pick<ResolvedSettingsPanelProps, (typeof frameSettingsKeys)[number]> & {
@@ -30,6 +33,8 @@ export function FrameSettings(props: Props) {
 		onBorderRadiusChange,
 		browserFrame,
 		onBrowserFrameChange,
+		browserFrameHeight,
+		onBrowserFrameHeightChange,
 		padding,
 	} = props;
 	const { te, tSettings } = useSettingsTranslations();
@@ -143,6 +148,17 @@ export function FrameSettings(props: Props) {
 						onCheckedChange={(v) => onBrowserFrameChange?.(v)}
 					/>
 				</div>
+				{browserFrame && (
+					<SliderControl
+						label={tSettings("effects.browserFrameHeight", "Browser frame height")}
+						value={browserFrameHeight}
+						min={BROWSER_FRAME_HEIGHT_RANGE.min}
+						max={BROWSER_FRAME_HEIGHT_RANGE.max}
+						step={0.01}
+						onChange={(v) => onBrowserFrameHeightChange?.(v)}
+						formatValue={(v) => `${Math.round(v * 100)}%`}
+					/>
+				)}
 				<div className="flex items-center justify-between py-2">
 					<span className="text-xs text-muted-foreground">
 						{tSettings("effects.removeBackground")}

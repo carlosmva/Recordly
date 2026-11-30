@@ -38,7 +38,10 @@ export class FrameGeometry {
 			width,
 			height,
 			padding,
-			frameInsets: getBrowserFrameInsets(this.context.config.browserFrame),
+			frameInsets: getBrowserFrameInsets(
+				this.context.config.browserFrame,
+				this.context.config.browserFrameHeight,
+			),
 			cropRegion,
 			videoWidth,
 			videoHeight,

@@ -61,6 +61,7 @@ export interface VideoExporterConfig extends ExportConfig {
 	connectedZoomEasing?: ZoomTransitionEasing;
 	borderRadius?: number;
 	browserFrame?: boolean;
+	browserFrameHeight?: number;
 	padding?: Padding | number;
 	videoPadding?: Padding | number;
 	cropRegion: CropRegion;

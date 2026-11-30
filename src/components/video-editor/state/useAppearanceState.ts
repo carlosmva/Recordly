@@ -148,6 +148,7 @@ export function useAppearanceState(preferences: EditorPreferences) {
 	const [cursorIdleHide, setCursorIdleHide] = useState(preferences.cursorIdleHide);
 	const [borderRadius, setBorderRadius] = useState(preferences.borderRadius);
 	const [browserFrame, setBrowserFrame] = useState(preferences.browserFrame);
+	const [browserFrameHeight, setBrowserFrameHeight] = useState(preferences.browserFrameHeight);
 	const [padding, setPadding] = useState(preferences.screenPadding);
 	const [cropRegion, setCropRegion] = useState<CropRegion>(DEFAULT_CROP_REGION);
 	const [webcam, setWebcam] = useState<WebcamOverlaySettings>(
@@ -240,6 +241,8 @@ export function useAppearanceState(preferences: EditorPreferences) {
 		setBorderRadius,
 		browserFrame,
 		setBrowserFrame,
+		browserFrameHeight,
+		setBrowserFrameHeight,
 		padding,
 		setPadding,
 		cropRegion,

@@ -46,6 +46,7 @@ export type usePlaybackLayoutInput = Pick<
 	| "cropRegion"
 	| "borderRadius"
 	| "browserFrame"
+	| "browserFrameHeight"
 	| "padding"
 	| "volume"
 	| "previewResolutionScale"
@@ -88,6 +89,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 		cropRegion,
 		borderRadius,
 		browserFrame,
+		browserFrameHeight,
 		padding,
 		volume,
 		previewResolutionScale,
@@ -208,7 +210,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 			lockedVideoDimensions: lockedVideoDimensionsRef.current,
 			borderRadius,
 			padding,
-			frameInsets: getBrowserFrameInsets(browserFrame),
+			frameInsets: getBrowserFrameInsets(browserFrame, browserFrameHeight),
 			resolution: (window.devicePixelRatio || 1) * previewResolutionScaleRef.current,
 		});
 
@@ -290,6 +292,7 @@ export function usePlaybackLayout(input: usePlaybackLayoutInput) {
 		cropRegion,
 		borderRadius,
 		browserFrame,
+		browserFrameHeight,
 		padding,
 		applyWebcamBubbleLayout,
 		syncPreviewMotionBlurQuality,

@@ -15,7 +15,10 @@ function createRecordingGraphics() {
 		});
 	const graphics = {
 		clear: record("clear"),
-		roundRect: record("roundRect"),
+		moveTo: record("moveTo"),
+		lineTo: record("lineTo"),
+		arcTo: record("arcTo"),
+		closePath: record("closePath"),
 		circle: record("circle"),
 		fill: record("fill"),
 	};
@@ -24,13 +27,13 @@ function createRecordingGraphics() {
 
 describe("getBrowserFrameInsets", () => {
 	it("returns no insets when the browser frame is off or unset", () => {
-		expect(getBrowserFrameInsets(false)).toBeNull();
-		expect(getBrowserFrameInsets(undefined)).toBeNull();
+		expect(getBrowserFrameInsets(false, BROWSER_FRAME_CHROME_FRACTION)).toBeNull();
+		expect(getBrowserFrameInsets(undefined, BROWSER_FRAME_CHROME_FRACTION)).toBeNull();
 	});
 
-	it("reserves a top chrome band only when enabled", () => {
-		expect(getBrowserFrameInsets(true)).toEqual({
-			top: BROWSER_FRAME_CHROME_FRACTION,
+	it("reserves a top chrome band of the given height only when enabled", () => {
+		expect(getBrowserFrameInsets(true, 0.2)).toEqual({
+			top: 0.2,
 			right: 0,
 			bottom: 0,
 			left: 0,
@@ -43,6 +46,18 @@ describe("drawBrowserFrameChrome", () => {
 		const { graphics, calls } = createRecordingGraphics();
 		drawBrowserFrameChrome(graphics as never, { x: 0, y: 0, width: 0, height: 40 });
 		expect(calls.map((c) => c.op)).toEqual(["clear"]);
+	});
+
+	it("rounds only the top corners so the bottom edge stays square", () => {
+		const { graphics, calls } = createRecordingGraphics();
+		drawBrowserFrameChrome(graphics as never, { x: 10, y: 20, width: 400, height: 50 });
+
+		const arcs = calls.filter((c) => c.op === "arcTo");
+		expect(arcs).toHaveLength(2);
+		for (const arc of arcs) {
+			expect(arc.args[1]).toBe(20);
+			expect(arc.args[3]).toBeLessThanOrEqual(20 + 20);
+		}
 	});
 
 	it("draws the chrome band and three dots in red, yellow, green order", () => {

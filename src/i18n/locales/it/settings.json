@@ -170,6 +170,7 @@
 		"paddingRight": "Destra",
 		"removeBackground": "Rimuovi sfondo",
 		"browserFrame": "Cornice browser",
+		"browserFrameHeight": "Altezza cornice browser",
 		"devSection": "Sviluppo",
 		"nativeCaptureWarningTester": "Avviso di acquisizione nativa",
 		"nativeCaptureWarningTesterUnavailable": "Questo progetto è attualmente contrassegnato come non compatibile con l’acquisizione nativa.",

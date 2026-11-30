@@ -21,6 +21,8 @@ export const frameSettingsKeys = [
 	"onAspectRatioChange",
 	"browserFrame",
 	"onBrowserFrameChange",
+	"browserFrameHeight",
+	"onBrowserFrameHeightChange",
 ] as const;
 export function useFrameSettings(
 	props: Pick<ResolvedSettingsPanelProps, (typeof frameSettingsKeys)[number]>,

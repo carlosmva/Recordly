@@ -51,6 +51,7 @@ export interface GifExporterConfig extends ExportDiagnosticCallbacks {
 	connectedZoomEasing?: ZoomTransitionEasing;
 	borderRadius?: number;
 	browserFrame?: boolean;
+	browserFrameHeight?: number;
 	padding?: Padding | number;
 	videoPadding?: Padding | number;
 	cropRegion: CropRegion;
@@ -154,6 +155,7 @@ export function buildGifFrameRendererConfig(
 		connectedZoomEasing: config.connectedZoomEasing,
 		borderRadius: config.borderRadius,
 		browserFrame: config.browserFrame,
+		browserFrameHeight: config.browserFrameHeight,
 		padding: config.padding,
 		cropRegion: config.cropRegion,
 		webcam: config.webcam,

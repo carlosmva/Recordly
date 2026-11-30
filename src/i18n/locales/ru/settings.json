@@ -158,6 +158,7 @@
 		"paddingRight": "Справа",
 		"removeBackground": "Удалить фон",
 		"browserFrame": "Рамка браузера",
+		"browserFrameHeight": "Высота рамки браузера",
 		"devSection": "Разработка",
 		"nativeCaptureWarningTester": "Предупреждение встроенного захвата",
 		"nativeCaptureWarningTesterUnavailable": "Этот проект помечен как недоступный для встроенного захвата.",

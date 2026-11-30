@@ -170,6 +170,7 @@
 		"paddingRight": "오른쪽",
 		"removeBackground": "배경 제거",
 		"browserFrame": "브라우저 프레임",
+		"browserFrameHeight": "브라우저 프레임 높이",
 		"devSection": "개발",
 		"nativeCaptureWarningTester": "기본 캡처 경고",
 		"nativeCaptureWarningTesterUnavailable": "이 프로젝트는 현재 기본 캡처를 사용할 수 없는 것으로 표시되어 있습니다.",
