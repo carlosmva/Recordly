@@ -19,6 +19,8 @@ export const frameSettingsKeys = [
 	"defaultPadding",
 	"aspectRatio",
 	"onAspectRatioChange",
+	"browserFrame",
+	"onBrowserFrameChange",
 ] as const;
 export function useFrameSettings(
 	props: Pick<ResolvedSettingsPanelProps, (typeof frameSettingsKeys)[number]>,
