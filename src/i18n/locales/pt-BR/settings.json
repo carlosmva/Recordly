@@ -169,6 +169,7 @@
 		"paddingLeft": "Esquerdo",
 		"paddingRight": "Direito",
 		"removeBackground": "Remover fundo",
+		"browserFrame": "Moldura de navegador",
 		"devSection": "Desenvolvimento",
 		"nativeCaptureWarningTester": "Aviso de captura nativa",
 		"nativeCaptureWarningTesterUnavailable": "Este projeto está marcado como indisponível para captura nativa.",

@@ -169,6 +169,7 @@
 		"paddingLeft": "Links",
 		"paddingRight": "Rechts",
 		"removeBackground": "Achtergrond verwijderen",
+		"browserFrame": "Browserframe",
 		"devSection": "Ontwikkeling",
 		"nativeCaptureWarningTester": "Waarschuwing voor systeemeigen opname",
 		"nativeCaptureWarningTesterUnavailable": "Dit project is momenteel gemarkeerd als niet beschikbaar voor systeemeigen opname.",

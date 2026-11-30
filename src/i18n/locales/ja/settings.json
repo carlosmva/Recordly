@@ -187,6 +187,7 @@
 		"paddingLeft": "左",
 		"paddingRight": "右",
 		"removeBackground": "背景を削除",
+		"browserFrame": "ブラウザフレーム",
 		"devSection": "開発",
 		"nativeCaptureWarningTester": "ネイティブ録画の警告",
 		"nativeCaptureWarningTesterUnavailable": "このプロジェクトは現在、ネイティブ録画を利用不可として扱われています。",

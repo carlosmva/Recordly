@@ -204,6 +204,7 @@
 		"paddingLeft": "Left",
 		"paddingRight": "Right",
 		"removeBackground": "Remove background",
+		"browserFrame": "Browser frame",
 		"devSection": "Dev",
 		"nativeCaptureWarningTester": "Native capture warning",
 		"nativeCaptureWarningTesterUnavailable": "This project is currently marked as native capture unavailable.",

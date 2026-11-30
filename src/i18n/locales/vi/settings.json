@@ -204,6 +204,7 @@
 		"paddingLeft": "Trái",
 		"paddingRight": "Phải",
 		"removeBackground": "Xóa nền",
+		"browserFrame": "Khung trình duyệt",
 		"devSection": "Dành cho nhà phát triển",
 		"nativeCaptureWarningTester": "Cảnh báo ghi hình gốc",
 		"nativeCaptureWarningTesterUnavailable": "Dự án này đang được đánh dấu là không hỗ trợ ghi hình gốc.",

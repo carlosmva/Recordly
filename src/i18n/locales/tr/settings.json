@@ -204,6 +204,7 @@
 		"paddingLeft": "Sol",
 		"paddingRight": "Sağ",
 		"removeBackground": "Arka planı kaldır",
+		"browserFrame": "Tarayıcı çerçevesi",
 		"devSection": "Geliştirici",
 		"nativeCaptureWarningTester": "Yerel yakalama uyarısı",
 		"nativeCaptureWarningTesterUnavailable": "Bu proje şu anda yerel yakalama kullanılamıyor olarak işaretlendi.",

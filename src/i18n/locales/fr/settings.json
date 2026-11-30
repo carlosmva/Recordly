@@ -169,6 +169,7 @@
 		"paddingLeft": "Gauche",
 		"paddingRight": "Droite",
 		"removeBackground": "Supprimer l’arrière-plan",
+		"browserFrame": "Cadre de navigateur",
 		"devSection": "Développement",
 		"nativeCaptureWarningTester": "Avertissement de capture native",
 		"nativeCaptureWarningTesterUnavailable": "Ce projet est actuellement marqué comme incompatible avec la capture native.",
